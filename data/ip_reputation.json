@@ -1,0 +1,10 @@
+{
+  "203.0.113.45": {
+    "score": 95,
+    "category": "SSH brute force (demo feed)"
+  },
+  "198.51.100.77": {
+    "score": 88,
+    "category": "Web attack scanner (demo feed)"
+  }
+}

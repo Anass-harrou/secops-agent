@@ -1,0 +1,32 @@
+{
+  "T1110": {
+    "name": "Brute Force",
+    "tactic": "Credential Access",
+    "mitigation": "Account lockout, MFA, fail2ban, disable password auth"
+  },
+  "T1078": {
+    "name": "Valid Accounts",
+    "tactic": "Initial Access / Persistence",
+    "mitigation": "Rotate credentials, MFA, review account activity"
+  },
+  "T1565.001": {
+    "name": "Stored Data Manipulation",
+    "tactic": "Impact",
+    "mitigation": "FIM, restrict write access, verify against backup"
+  },
+  "T1190": {
+    "name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access",
+    "mitigation": "WAF, parameterised queries, patch the application"
+  },
+  "T1548.003": {
+    "name": "Sudo and Sudo Caching",
+    "tactic": "Privilege Escalation",
+    "mitigation": "Least-privilege sudoers, log sudo usage"
+  },
+  "T1046": {
+    "name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "mitigation": "Network segmentation, rate-limit, investigate internal source"
+  }
+}

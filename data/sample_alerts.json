@@ -1,0 +1,250 @@
+[
+  {
+    "id": "a1",
+    "timestamp": "2026-12-20T09:14:02Z",
+    "agent": {
+      "name": "web-01",
+      "ip": "10.0.1.12"
+    },
+    "rule": {
+      "id": "5712",
+      "level": 10,
+      "description": "sshd: brute force trying to get access to the system (multiple failed logins)",
+      "groups": [
+        "authentication_failures",
+        "sshd"
+      ],
+      "mitre": {
+        "id": [
+          "T1110"
+        ],
+        "tactic": [
+          "Credential Access"
+        ]
+      }
+    },
+    "data": {
+      "srcip": "203.0.113.45",
+      "srcuser": "root"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "id": "a2",
+    "timestamp": "2026-12-20T09:16:40Z",
+    "agent": {
+      "name": "web-01",
+      "ip": "10.0.1.12"
+    },
+    "rule": {
+      "id": "5715",
+      "level": 3,
+      "description": "sshd: authentication success",
+      "groups": [
+        "authentication_success",
+        "sshd"
+      ],
+      "mitre": {
+        "id": [
+          "T1078"
+        ],
+        "tactic": [
+          "Defense Evasion",
+          "Persistence",
+          "Privilege Escalation",
+          "Initial Access"
+        ]
+      }
+    },
+    "data": {
+      "srcip": "203.0.113.45",
+      "srcuser": "deploy"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "id": "a3",
+    "timestamp": "2026-12-20T09:21:05Z",
+    "agent": {
+      "name": "web-01",
+      "ip": "10.0.1.12"
+    },
+    "rule": {
+      "id": "550",
+      "level": 7,
+      "description": "Integrity checksum changed: /etc/passwd",
+      "groups": [
+        "ossec",
+        "syscheck",
+        "syscheck_entry_modified"
+      ],
+      "mitre": {
+        "id": [
+          "T1565.001"
+        ],
+        "tactic": [
+          "Impact"
+        ]
+      }
+    },
+    "syscheck": {
+      "path": "/etc/passwd",
+      "event": "modified"
+    },
+    "data": {},
+    "location": "syscheck"
+  },
+  {
+    "id": "a4",
+    "timestamp": "2026-12-20T10:02:11Z",
+    "agent": {
+      "name": "db-01",
+      "ip": "10.0.2.20"
+    },
+    "rule": {
+      "id": "23505",
+      "level": 10,
+      "description": "CVE-2024-6387 affects openssh-server (regreSSHion)",
+      "groups": [
+        "vulnerability-detector"
+      ],
+      "mitre": {
+        "id": [],
+        "tactic": []
+      }
+    },
+    "data": {
+      "vulnerability": {
+        "cve": "CVE-2024-6387",
+        "package": {
+          "name": "openssh-server",
+          "version": "1:8.9p1-3ubuntu0.6"
+        },
+        "severity": "High",
+        "cvss": {
+          "cvss3": {
+            "base_score": "8.1"
+          }
+        }
+      }
+    },
+    "location": "vulnerability-detector"
+  },
+  {
+    "id": "a5",
+    "timestamp": "2026-12-20T10:30:00Z",
+    "agent": {
+      "name": "db-01",
+      "ip": "10.0.2.20"
+    },
+    "rule": {
+      "id": "28617",
+      "level": 7,
+      "description": "CIS Ubuntu 22.04: Ensure SSH root login is disabled",
+      "groups": [
+        "sca"
+      ],
+      "mitre": {
+        "id": [],
+        "tactic": []
+      }
+    },
+    "data": {
+      "sca": {
+        "result": "failed",
+        "policy": "CIS Ubuntu Linux 22.04 LTS Benchmark"
+      }
+    },
+    "location": "sca"
+  },
+  {
+    "id": "a6",
+    "timestamp": "2026-12-20T11:45:33Z",
+    "agent": {
+      "name": "web-02",
+      "ip": "10.0.1.13"
+    },
+    "rule": {
+      "id": "31103",
+      "level": 7,
+      "description": "SQL injection attempt",
+      "groups": [
+        "web",
+        "accesslog",
+        "attack",
+        "sql_injection"
+      ],
+      "mitre": {
+        "id": [
+          "T1190"
+        ],
+        "tactic": [
+          "Initial Access"
+        ]
+      }
+    },
+    "data": {
+      "srcip": "198.51.100.77",
+      "url": "/products.php?id=1' OR '1'='1"
+    },
+    "location": "/var/log/nginx/access.log"
+  },
+  {
+    "id": "a7",
+    "timestamp": "2026-12-20T12:00:01Z",
+    "agent": {
+      "name": "web-02",
+      "ip": "10.0.1.13"
+    },
+    "rule": {
+      "id": "5402",
+      "level": 3,
+      "description": "Successful sudo to ROOT executed",
+      "groups": [
+        "sudo"
+      ],
+      "mitre": {
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      }
+    },
+    "data": {
+      "srcuser": "backup",
+      "command": "/usr/bin/rsync -a /var/www /backup"
+    },
+    "location": "/var/log/auth.log"
+  },
+  {
+    "id": "a8",
+    "timestamp": "2026-12-20T13:10:17Z",
+    "agent": {
+      "name": "fw-gw",
+      "ip": "10.0.0.1"
+    },
+    "rule": {
+      "id": "40601",
+      "level": 6,
+      "description": "Multiple connection attempts to different ports (port scan)",
+      "groups": [
+        "recon"
+      ],
+      "mitre": {
+        "id": [
+          "T1046"
+        ],
+        "tactic": [
+          "Discovery"
+        ]
+      }
+    },
+    "data": {
+      "srcip": "10.0.3.44"
+    },
+    "location": "firewall"
+  }
+]
